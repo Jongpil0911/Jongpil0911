@@ -261,6 +261,12 @@ def build_block(user_id: str):
     return render_items(items, OUTPUT_STYLE)
 
 def main():
+    with open(README_PATH, "r", encoding="utf-8") as f:
+        current = f.read()
+    if "<!-- PUBLICATIONS:CURATED -->" in current:
+        print("[info] Publications are maintained manually. Keeping the existing README unchanged.")
+        return
+
     user_id = SCHOLAR_USER or extract_user_from_url(SCHOLAR_URL)
     if not user_id:
         print("❌ Set SCHOLAR_USER_ID or SCHOLAR_PROFILE_URL env.")
